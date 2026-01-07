@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Demande de rendez-vous{% endblock %}
+
+{% block body %}
+<h1>Enregistrer un rendez-vous</h1>
+
+<div data-controller="rv-form">
+    {{ form_start(form) }}
+
+    <div class="band">
+        <label>{{ form_label(form.date) }}</label>
+        {{ form_widget(form.date) }}
+    </div>
+
+    <div class="band" data-rv-form-target="typeRv">
+        <label>{{ form_label(form.typeRv) }}</label>
+        {{ form_widget(form.typeRv) }}
+        <button type="button" data-action="click->rv-form#toggleOptions" data-target-selector=".options-type">Options</button>
+    </div>
+
+    <div class="band options-type" data-rv-form-target="prestation" style="display: none;">
+        <label>{{ form_label(form.typePrestation) }}</label>
+        {{ form_widget(form.typePrestation) }}
+        <button type="button" data-action="click->rv-form#toggleOptions" data-target-selector=".options-prestation">Dérouler</button>
+    </div>
+
+    <div class="band options-prestation" data-rv-form-target="specialite" style="display: none;">
+        <label>{{ form_label(form.specialite) }}</label>
+        {{ form_widget(form.specialite) }}
+        <button type="button" data-action="click->rv-form#toggleOptions" data-target-selector=".options-specialite">Dérouler</button>
+    </div>
+
+    <div class="band">
+        {{ form_widget(form.save) }}
+    </div>
+
+    {{ form_end(form) }}
+</div>
+
+<script>
+    // When the page loads, ensure the controller updates visibility (for non-JS fallback)
+    document.addEventListener('DOMContentLoaded', function () {
+        const type = document.querySelector('[name="demande_rv[typeRv]"]');
+        if (type) {
+            const evt = new Event('input');
+            type.dispatchEvent(evt);
+        }
+    });
+</script>
+
+{% endblock %}

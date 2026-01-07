@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau des demandes{% endblock %}
+
+{% block body %}
+    <h1>Demandes de rendez-vous</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Date</th>
+                <th>Type de RV</th>
+                <th>Spécialité</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for d in demandes %}
+            <tr>
+                <td>{{ d.getPatient().getNom() }} {{ d.getPatient().getPrenom() }}</td>
+                <td>{{ d.getDate()|date('Y-m-d H:i') }}</td>
+                <td>{{ d.getTypeRv().label() }}</td>
+                <td>{{ d.getSpecialite() ? d.getSpecialite().label() : '-' }}</td>
+                <td>{{ d.getStatut().label() }}</td>
+                <td>
+                    <a href="{{ path('secretaire_valider', {id: d.getId()}) }}">Valider</a>
+                    |
+                    <a href="{{ path('secretaire_refuser', {id: d.getId()}) }}">Pas valider</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6">Aucune demande</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}
